@@ -44,7 +44,7 @@ public:
     static std::vector<std::string> recommendHairstyles(const std::string& faceShape);
 
 private:
-    dlib::frontal_face_detector detector_;
+    mutable dlib::frontal_face_detector detector_;
     dlib::shape_predictor predictor_;
 
     static double distance(const cv::Point& p1, const cv::Point& p2);
