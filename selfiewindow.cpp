@@ -5,6 +5,8 @@
 
 #include <opencv2/opencv.hpp>
 
+#include <QCoreApplication>
+#include <QDir>
 #include <QFileDialog>
 #include <QMessageBox>
 #include <QMouseEvent>
@@ -106,9 +108,10 @@ void SelfieWindow::onContinue()
         return;
     }
 
-    // Loaded once and reused for the app's lifetime - the model file
-    // takes a moment to deserialize, no need to redo it on every click.
-    static FaceAnalyzer analyzer("models/shape_predictor_68_face_landmarks.dat");
+    static FaceAnalyzer analyzer(
+        QDir(QCoreApplication::applicationDirPath())
+            .filePath("models/shape_predictor_68_face_landmarks.dat")
+            .toStdString());
 
     try
     {
